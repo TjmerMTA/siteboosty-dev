@@ -222,8 +222,20 @@ strong, b { color: var(--text); font-weight: 600; }
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .photo-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
-/* reviews placeholder */
-.reviews { background: var(--card); border: 1px dashed var(--border-2); border-radius: var(--radius); padding: 26px 22px; }
+/* reviews */
+.rv-head { display: flex; align-items: center; gap: 18px; margin: 0 0 22px; }
+.rv-score { margin: 0; font-size: 3.4rem; line-height: 1; font-weight: 500; color: var(--text); }
+.rv-head p:not(.rv-score) { margin: 6px 0 0; color: var(--muted); }
+.rv__stars { display: inline-flex; gap: 3px; color: var(--accent); }
+.rv__stars svg { width: 16px; height: 16px; }
+.rv-grid { display: grid; gap: 12px; }
+.rv { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; display: grid; gap: 14px; align-content: start; }
+.rv blockquote { margin: 0; color: var(--text-2); line-height: 1.55; }
+.rv figcaption { display: grid; gap: 2px; }
+.rv figcaption b { color: var(--text); font-weight: 500; }
+.rv figcaption span { color: var(--muted); font-size: .85rem; }
+.rv-all { margin-top: 22px; }
+@media (min-width: 720px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- booking ---------- */
 .book { display: grid; gap: 30px; }
