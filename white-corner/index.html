@@ -68,9 +68,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .wrap{position:relative;min-height:556px;display:flex;align-items:center}
 .hero-text{max-width:620px;padding:40px 0 60px}
 .slides{position:relative;display:grid;min-height:330px}
-.slide{grid-area:1/1;position:relative;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
-.slide{transition:opacity .35s,transform .35s,visibility 0s .35s}
-.slide.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .8s .35s,transform .8s .35s,visibility 0s}
+.slide{grid-area:1/1;position:relative;opacity:0;pointer-events:none;visibility:hidden}
+.slide{transition:opacity .6s,visibility 0s .6s}
+.slide.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .9s .2s,visibility 0s}
 .hero h1,.hero .h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,7vw,88px);line-height:.98;color:var(--gold-2);
   background:linear-gradient(180deg,#f6e6c2 0%,#d9b77a 60%,#b98d50 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   position:relative}
