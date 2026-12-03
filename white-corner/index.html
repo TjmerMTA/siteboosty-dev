@@ -71,6 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .slide{grid-area:1/1;position:relative;opacity:0;pointer-events:none;visibility:hidden}
 .slide{transition:opacity .6s,visibility 0s .6s}
 .slide.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .9s .2s,visibility 0s}
+.slide{display:flex;flex-direction:column;align-items:flex-start}.slide .btn{margin-top:auto}
 .hero h1,.hero .h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,7vw,88px);line-height:.98;color:var(--gold-2);
   background:linear-gradient(180deg,#f6e6c2 0%,#d9b77a 60%,#b98d50 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   position:relative}
@@ -282,7 +283,7 @@ footer .logo{align-items:center}
         </div>
         <div class="slide">
           <div class="h1"><em>Подарунки,</em><span class="l2">що зігрівають</span><span class="l3">свято</span></div>
-          <p class="lead">Новорічна колекція ручної роботи — з подарунковим пакуванням і листівкою</p>
+          <p class="lead">Новорічна колекція ручної роботи у подарунковому пакуванні</p>
           <a class="btn" href="#bestsellers">Обрати подарунок <svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h20M14 1l6 6-6 6"/></svg></a>
         </div>
         <div class="slide">
