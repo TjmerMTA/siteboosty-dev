@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сторінку не знайдено</title>
+<script>
+// Each demo may ship its own 404.html; show it at the same address (keeps the language prefix).
+(function(){var m=location.pathname.match(/^\/([^\/]+)\//);if(!m)return;
+fetch('/'+m[1]+'/404.html').then(function(r){return r.ok?r.text():null}).then(function(h){if(h){document.open();document.write(h);document.close();}}).catch(function(){});})();
+</script>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#2b1a17;background:#f6efe7}a{color:#6e1a22}</style></head>
+<body><main style="text-align:center"><h1>Сторінку не знайдено</h1><p><a href="/">← Демо сайтів SiteBoosty</a></p></main></body></html>
