@@ -1,0 +1,1 @@
+import{n as e}from"./product.CWnrqAFn.js";import{f as t}from"./core.DDt4JNL-.js";t(()=>e());
