@@ -1,1 +1,0 @@
-import{n as e}from"./product.CKK0-JBW.js";import{f as t}from"./index-data.BU2teo3Q.js";t(()=>e());

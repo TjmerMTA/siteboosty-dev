@@ -1,0 +1,1 @@
+import{t as e}from"./product.dyeQN_tW.js";import{f as t}from"./index-data.Bn6iiLoi.js";t(e);
