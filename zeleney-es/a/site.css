@@ -1,0 +1,41 @@
+/* replacements for the parts Wix draws with its own scripts */
+.zg{position:relative;width:100%;height:100%;overflow:hidden}
+.zg-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.zg-track::-webkit-scrollbar{display:none}
+.zg-track img{height:100%;flex:none;scroll-snap-align:center;display:block}
+.zg-strip .zg-track{gap:5px}
+.zg-strip .zg-track img{width:auto;max-width:none;object-fit:cover}
+.z-m .zg-strip .zg-track img{width:100%}
+.zg-pro{min-height:200px}
+.zg-pro .zg-track{gap:10px}
+.zg-pro .zg-track img{aspect-ratio:var(--r);width:auto;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.zg-b{position:absolute;top:50%;width:44px;height:64px;margin-top:-32px;border:0;background:none;cursor:pointer;filter:drop-shadow(0 0 3px #0009)}
+.zg-b:before{content:"";position:absolute;inset:22px 12px;width:18px;height:18px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(-45deg)}
+.zg-p{left:6px}.zg-n{right:6px}.zg-n:before{transform:rotate(135deg)}
+.zlb{position:fixed;inset:0;z-index:100000;background:#000d;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zlb img{max-width:94vw;max-height:94vh}
+.zmenu{position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.zmenu[hidden]{display:none}
+.zmenu a{font:300 24px "open sans","Open Sans",sans-serif;color:#323232;text-decoration:none}
+.zmenu-x{position:absolute;top:14px;right:18px;border:0;background:none;font-size:40px;line-height:1;color:#323232;cursor:pointer}
+.zmsg{padding:10px;text-align:center;font:14px/1.4 sans-serif;color:#323232}
+#comp-j3psm20w{white-space:nowrap}
+[data-semantic-classname=button] a>span,[data-semantic-classname=button] button>span{letter-spacing:0!important}
+.z-kashpo #comp-m85sjbxg4 a>span,.z-kashpo [data-semantic-classname=button] a[href*=petal]>span,.z-kashpo [data-semantic-classname=button] a[href*=spacer]>span,.z-kashpo [data-semantic-classname=button] a[href*=laconic]>span{font-size:10px!important}
+#comp-j4b2m78m .wixui-button__label{font-size:15px}
+/* top menu: two equal cells like on the original (Wix lays them out by script) */
+.wixui-dropdown-menu nav{height:100%}
+.wixui-dropdown-menu nav>ul{display:flex!important;height:100%;align-items:center}
+.wixui-dropdown-menu nav>ul>li{flex:1;display:block!important;text-align:center}
+.wixui-dropdown-menu nav>ul>li[id$=__more__]{display:none!important}
+/* duplicate heading that lies over the plant on the original phone page */
+.z-m.z-kashpo #comp-m85sfjrg1{display:none}
+.zg-pro{position:absolute;inset:0;height:auto;min-height:0}
+div:has(>div .zg-pro)[id^=comp-],div:has(>div>div .zg-pro)[id^=comp-]{position:relative;max-width:100%}
+.zg-pro .zg-track{position:absolute;inset:0}
+.wixui-dropdown-menu nav>ul{transform:translateY(14px)}
+.z-d #comp-jfolyvhs>*,.z-d #comp-jdd41erh>*{zoom:.86}
+/* the original phone page lets these run off the screen */
+.z-m.z-kartina-ruchnoy #comp-j3qda2fp{left:10px!important;text-align:center}
+.z-m.z-kartina-ruchnoy #comp-jg2ndylh{left:0!important;width:100%!important;text-align:center}
+.z-m.z-kartina-ruchnoy #comp-jg2ndylh *{text-align:center!important}
