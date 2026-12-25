@@ -39,3 +39,47 @@ div:has(>div .zg-pro)[id^=comp-],div:has(>div>div .zg-pro)[id^=comp-]{position:r
 .z-m.z-kartina-ruchnoy #comp-j3qda2fp{left:10px!important;text-align:center}
 .z-m.z-kartina-ruchnoy #comp-jg2ndylh{left:0!important;width:100%!important;text-align:center}
 .z-m.z-kartina-ruchnoy #comp-jg2ndylh *{text-align:center!important}
+/* popups */
+.zpop{border:0;padding:0;margin:auto;color:#323232;font:300 18px/1.5 "open sans","Open Sans",sans-serif;box-sizing:border-box;max-height:100dvh;overflow:auto}
+.zpop *{box-sizing:border-box}
+.zpop::backdrop{background:#000000bf}
+.zpop h2,.zpop p{margin:0}
+.zpop-x{position:absolute;top:14px;right:22px;width:40px;height:40px;border:0;background:none;cursor:pointer}
+.zpop-x:before,.zpop-x:after{content:"";position:absolute;left:3px;top:19px;width:34px;height:2px;background:#222;transform:rotate(45deg)}.zpop-x:after{transform:rotate(-45deg)}
+.zpop-sol{width:600px;min-height:687px;padding:70px 113px 40px;background:#fff;text-align:center}
+.zpop-sol h2{font:300 32px/1.6 "open sans","Open Sans",sans-serif}
+.zpop-sol p{font-size:21px;line-height:28px;margin-top:20px}
+.zpop-sol .zpop-tel{font-size:13px;margin:28px -40px 34px}.zpop-tel a{white-space:nowrap;color:inherit;text-decoration:none}
+.zpop-f{display:grid;grid-template-columns:1fr 1fr;gap:12px 17px}
+.zpop-f input,.zpop-f textarea{width:100%;height:36px;padding:0 6px;border:1px solid #8bc4dd;border-radius:0;background:#fff;font:300 16px "open sans","Open Sans",sans-serif;color:#323232}
+.zpop-f input[type=tel],.zpop-f textarea{grid-column:1/-1}.zpop-f textarea{height:150px;padding:14px 6px;resize:none}
+.zpop-sol form>button{width:100%;height:45px;margin-top:13px;border:0;background:#b58fc5;color:#fff;font:400 18px "open sans","Open Sans",sans-serif;cursor:pointer}
+.zpop .zmsg{font-size:15px;margin-top:14px}
+.zpop-cat{width:812px;padding:0;background:#fff4ef}
+.zpop-cat[open]{display:grid;grid-template-columns:403px 1fr}
+.zpop-cat form{padding:50px 57px;font:400 15px/1.4 Helvetica,Arial,sans-serif}
+.zpop-cat h2{font:700 38px/1.08 Helvetica,Arial,sans-serif;letter-spacing:-.02em;margin-bottom:28px}
+.zpop-cat label{display:block;margin:38px 0 18px}
+.zpop-cat input{display:block;width:100%;height:46px;border:0;border-bottom:1px solid #323232;border-radius:0;background:none;font:italic 15px Helvetica,Arial,sans-serif}
+.zpop-cat form>button{width:100%;height:44px;border:1px solid #222;background:none;font:700 16px Helvetica,Arial,sans-serif;color:#222;cursor:pointer}
+.zpop-cat img{width:100%;height:532px;object-fit:cover;display:block}
+.z-m .zpop-sol{width:302px;min-height:0;padding:50px 20px 30px}.z-m .zpop-sol h2{font-size:28px}.z-m .zpop-sol p{font-size:15px;line-height:20px;margin-top:8px}.z-m .zpop-sol .zpop-tel{margin:26px 0 14px}
+.z-m .zpop-f{grid-template-columns:1fr}.z-m .zpop-f input{height:46px}
+.z-m .zpop-cat{width:280px}.z-m .zpop-cat[open]{display:block}.z-m .zpop-cat form{padding:58px 20px 34px}.z-m .zpop-cat h2{font-size:26px;margin-bottom:16px}.z-m .zpop-cat label{margin:18px 0 10px}.z-m .zpop-cat img{height:211px}
+/* longer Spanish wording */
+#comp-j5tjjlq4,#comp-jfolyvfs,#comp-jdd41ewv{width:206px!important}
+.z-m #comp-j5tjjlq4,.z-m #comp-jfolyvfs,.z-m #comp-jdd41ewv{width:196px!important;position:relative;left:62px!important;margin-left:0!important}
+.z-d #comp-jfolyvdq{width:250px!important;transform:translateX(-53px)}
+.z-d #comp-j5tjjlq4,.z-d #comp-jfolyvfs,.z-d #comp-jdd41ewv{transform:translateX(-32px)}
+#comp-jruw9xgk{display:none}.z-d #comp-jfolyvdq *{white-space:nowrap}
+.z-m #comp-jfolyvdq{position:relative;left:35px!important;margin-left:0!important;width:250px!important}.z-m #comp-jfolyvdq *{white-space:nowrap}
+/* headings that touched the edges of the phone screen */
+.z-m #comp-jruu1nwc>*,.z-m #comp-js0tzxif>*,.z-m #comp-js0tesoq>*,.z-m #comp-js0rs7nt>*{zoom:.9!important}
+.z-m #comp-j3qbluma{white-space:nowrap}
+.z-d.z-kashpo #comp-m85spuve{left:0!important;margin-left:0!important;width:100%!important}
+.z-m.z-kashpo #comp-m8eqzyby>*{zoom:.84}
+/* "Correo electrónico *" has to fit with its required mark */
+.z-d form input[type=email]{font-size:14px!important;letter-spacing:-.01em}
+.z-d #comp-j4a1g94z>*>:first-child,.z-d #comp-j4a1g94z>*>:first-child *{font-size:41px!important}
+.z-m #comp-j4a1g94z *{font-size:17px!important;line-height:1.35!important;white-space:nowrap}
+.z-d #comp-m85xcw996{width:410px!important}

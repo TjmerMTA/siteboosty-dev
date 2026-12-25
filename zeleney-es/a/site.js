@@ -59,6 +59,7 @@
   if (menu && mb) { mb.onclick = () => menu.hidden = false; menu.querySelector('.zmenu-x').onclick = () => menu.hidden = true; }
   // forms: demo, nothing is sent anywhere
   $$('form').forEach(f => {
+    if (!f.querySelector('[required]')) { const t = f.querySelector('[inputmode=tel],[type=tel]'); if (t) t.required = true; }
     const msg = $$('.wixui-rich-text', f).find(e => /Mensaje enviado|pondrán en contacto/.test(e.textContent));
     if (msg) msg.style.visibility = 'hidden';
     const done = () => {
@@ -71,9 +72,24 @@
     f.addEventListener('submit', e => { e.preventDefault(); done(); });
     $$('button', f).forEach(b => { if (b.type !== 'submit') b.addEventListener('click', e => { e.preventDefault(); done(); }); });
   });
-  // buttons that scroll to the request form on the original
-  $$('.wixui-button button, button.wixui-button, .wixui-button a:not([href])').forEach(b => {
+  // popups the original opens from its main buttons
+  const base = document.currentScript?.src || $$('script[src*="a/site.js"]')[0].src;
+  const popup = kind => {
+    const d = document.createElement('dialog'); d.className = 'zpop zpop-' + kind;
+    d.innerHTML = kind === 'cat'
+      ? `<button class="zpop-x" aria-label="Cerrar"></button><form><h2>Recibe el catálogo</h2><p>precios actuales y condiciones de colaboración</p><label>Introduce tu correo electrónico *<input type="email" name="email" autocomplete="email" placeholder="Correo electrónico" required></label><button>Recibir</button><p class="zmsg" role="status" hidden>¡Mensaje enviado! Muchas gracias.</p></form><img src="${new URL('img/catalogo.webp', base)}" alt="Maceteros de madera Spacer y Petal">`
+      : `<button class="zpop-x" aria-label="Cerrar"></button><form><h2>Déjanos tus datos</h2><p>y recibe una consulta gratuita<br>sobre nuestros sistemas verdes</p><p class="zpop-tel">Tel.: <a href="tel:+380672568299">+380 67 256 82 99</a> | <a href="tel:+380955551432">+380 95 555 14 32</a> | <a href="mailto:info@zeleney.com">info@zeleney.com</a></p><div class="zpop-f"><input name="nombre" autocomplete="name" placeholder="Nombre" aria-label="Nombre"><input type="email" name="email" autocomplete="email" placeholder="Email *" aria-label="Correo electrónico" required><input type="tel" name="tel" autocomplete="tel" placeholder="Teléfono *" aria-label="Teléfono" required><textarea name="comentario" placeholder="Comentario" aria-label="Comentario"></textarea></div><button>Enviar solicitud</button><p class="zmsg" role="status" hidden>¡Mensaje enviado! Muchas gracias.</p></form>`;
+    d.querySelector('.zpop-x').onclick = () => d.close();
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); d.querySelector('.zmsg').hidden = false; });
+    document.body.append(d); d.showModal();
+  };
+  $$('a.wixui-button:not([href]), .wixui-button a:not([href])').forEach(b => {
     if (b.closest('form')) return;
-    b.addEventListener('click', () => { const f = document.querySelector(/COLECCIONES/.test(b.textContent) ? '.zg-pro' : 'form'); if (f) f.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
+    b.setAttribute('role', 'button'); b.tabIndex = 0; b.style.cursor = 'pointer';
+    const open = () => popup(/CATÁLOGO/i.test(b.textContent) ? 'cat' : 'sol');
+    b.addEventListener('click', open);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 })();
