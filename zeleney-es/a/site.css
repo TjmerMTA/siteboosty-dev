@@ -18,7 +18,7 @@
 .zmenu[hidden]{display:none}
 .zmenu a{font:300 24px "open sans","Open Sans",sans-serif;color:#323232;text-decoration:none}
 .zmenu-x{position:absolute;top:14px;right:18px;border:0;background:none;font-size:40px;line-height:1;color:#323232;cursor:pointer}
-.zmsg{padding:10px;text-align:center;font:14px/1.4 sans-serif;color:#323232}
+.zmsg{position:relative;z-index:5;margin-top:10px;padding:10px;text-align:center;font:600 15px/1.4 "Open Sans",sans-serif;color:#2c5e12;background:#eaf5dc}
 #comp-j3psm20w{white-space:nowrap}
 [data-semantic-classname=button] a>span,[data-semantic-classname=button] button>span{letter-spacing:0!important}
 .z-kashpo #comp-m85sjbxg4 a>span,.z-kashpo [data-semantic-classname=button] a[href*=petal]>span,.z-kashpo [data-semantic-classname=button] a[href*=spacer]>span,.z-kashpo [data-semantic-classname=button] a[href*=laconic]>span{font-size:10px!important}

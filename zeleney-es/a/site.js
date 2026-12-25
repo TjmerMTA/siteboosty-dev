@@ -64,8 +64,9 @@
     const done = () => {
       if (!f.reportValidity()) return;
       f.reset();
-      if (msg) msg.style.visibility = 'visible';
-      else if (!f.querySelector('.zmsg')) { const d = document.createElement('div'); d.className = 'zmsg'; d.setAttribute('role', 'status'); d.textContent = '¡Mensaje enviado! Muchas gracias.'; f.append(d); }
+      let d = f.querySelector('.zmsg');
+      if (!d) { d = document.createElement('div'); d.className = 'zmsg'; d.setAttribute('role', 'status'); f.append(d); }
+      d.textContent = msg ? msg.textContent.trim() : '¡Mensaje enviado! Muchas gracias.';
     };
     f.addEventListener('submit', e => { e.preventDefault(); done(); });
     $$('button', f).forEach(b => { if (b.type !== 'submit') b.addEventListener('click', e => { e.preventDefault(); done(); }); });
