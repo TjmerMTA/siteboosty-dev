@@ -120,6 +120,7 @@ section+section{margin-top:var(--gap)}
 .mosaico7 .obra:nth-child(7){grid-area:7/6/9/9}
 .mosaico{display:flex;flex-wrap:wrap;gap:var(--joint)}
 .mosaico::after{content:"";flex:.6 1 0}
+.todas .mosaico::after{display:none}.todas .mosaico .obra{max-height:640px}
 .mosaico .obra{flex:var(--ar) 1 calc(var(--ar)*clamp(210px,23vw,390px));aspect-ratio:var(--ar);min-width:0}
 .obras-mas{padding-top:18px}
 
@@ -305,7 +306,7 @@ section+section{margin-top:var(--gap)}
 .extra h2{margin-bottom:16px}.extra p{color:var(--soft);font-size:1.12rem;max-width:30em}
 .extra-img img{background:none;max-height:78vh;width:100%;object-fit:contain}.tipos .extra-img{margin-bottom:26px}.tipos .extra-img img{object-fit:cover}
 .colores-red{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px var(--joint);margin:clamp(24px,4vw,48px) 0 20px}
-.colores img{width:100%;aspect-ratio:1.1;object-fit:contain;background:#dfe5e3;padding:8%}
+.colores img{width:100%;aspect-ratio:1.1;object-fit:cover;object-position:50% 100%;background:#dfe5e3}.colores img.recorte{object-fit:contain;padding:8%}
 .colores figcaption{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.12rem;padding-top:14px}
 .colores i{width:34px;height:34px;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
 .medidas{background:#fff;padding-block:clamp(56px,8vw,120px)}

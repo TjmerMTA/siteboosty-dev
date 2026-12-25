@@ -1,7 +1,7 @@
-import { K, read, write, uploads } from './store.js?v=008db103';
+import { K, read, write, uploads } from './store.js?v=0f507c28';
 const html = document.documentElement, root = html.dataset.root, app = document.getElementById('app');
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const R = () => import('./render.js?v=008db103');
+const R = () => import('./render.js?v=0f507c28');
 
 // ---------- interactions (delegated, so they survive a re-render) ----------
 document.addEventListener('click', async e => {
@@ -63,7 +63,8 @@ document.addEventListener('submit', e => {
   if (ok) { out.textContent = f.querySelector('.aviso').dataset.gracias; f.reset(); }
   else out.textContent = 'No se ha podido guardar la solicitud en este navegador. Llámanos o escríbenos, por favor.';
 });
-document.addEventListener('focusout', e => { if (e.target.getAttribute?.('aria-invalid') === 'true') check(e.target); });
+// On typing, not on leaving the field: an error vanishing under a click moved the button away and lost the click.
+document.addEventListener('input', e => { if (e.target.getAttribute?.('aria-invalid') === 'true') check(e.target); });
 
 // ---------- mobile action bar steps aside while the form is on screen ----------
 let eye;

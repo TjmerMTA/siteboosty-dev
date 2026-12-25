@@ -1,6 +1,6 @@
-import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=008db103';
-import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=008db103';
-import { publish, checkTarget, PublishError } from './publish.js?v=008db103';
+import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=0f507c28';
+import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=0f507c28';
+import { publish, checkTarget, PublishError } from './publish.js?v=0f507c28';
 
 const ROOT = '../', panel = document.getElementById('panel');
 const KEYS = { door: 'zeleney.panel', target: 'zeleney.destino' };
@@ -38,7 +38,7 @@ function save() {
 function changed() { dirty = true; status('Guardando…'); clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
 addEventListener('pagehide', () => { if (saveTimer) save(); });
 addEventListener('storage', e => {
-  if (e.key === K.draft && C) { const d = read(K.draft); if (d?.content && !validate(d.content).length) { C = d.content; base = d.base; dirty = d.dirty; } else if (!d) { C = clone(live); base = live.version; dirty = false; } loadFiles().then(draw); toast('El borrador se ha actualizado desde otra pestaña.'); }
+  if (e.key === K.draft && C) { const d = read(K.draft); if (d?.content && !validate(d.content, true).length) { C = d.content; base = d.base; dirty = d.dirty; } else if (!d) { C = clone(live); base = live.version; dirty = false; } loadFiles().then(draw); toast('El borrador se ha actualizado desde otra pestaña.'); }
   if (e.key === K.requests && C) { count(); if (section === 'solicitudes') draw(); }
 });
 
@@ -76,7 +76,7 @@ function picker(done, now) {
   const err = h('p', { class: 'mal', role: 'alert' }), grid = h('div', { class: 'biblio' });
   const input = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', class: 'oculto', id: 'subir-foto', onchange: async () => { const f = input.files[0]; if (!f) return; err.textContent = ''; try { const s = await addPicture(f); d.close(); done(s); } catch (e) { err.textContent = e.message; input.value = ''; } } });
   const fill = q => grid.replaceChildren(...Object.keys(C.media).reverse().filter(s => !/^img\/riego-/.test(s) && s.replace(/-/g, ' ').includes(q)).map(s => h('button', { type: 'button', 'aria-label': s.slice(4).replace(/\.\w+$/, '').replace(/-/g, ' '), 'aria-pressed': String(s === now), onclick: () => { d.close(); done(s); } }, h('img', { src: small(s), alt: '', loading: 'lazy' }))));
-  const d = dialog('Elegir una foto', [h('div', { class: 'fila' }, h('label', { class: 'btn', for: 'subir-foto' }, 'Subir desde el ordenador'), input, h('input', { type: 'search', placeholder: 'Buscar: monstera, spacer, proyecto…', 'aria-label': 'Buscar en la biblioteca', oninput: e => fill(slug(e.target.value).replace(/-/g, ' ')) })), err, grid], 'ancho'); fill('');
+  const d = dialog('Elegir una foto', [h('div', { class: 'fila' }, h('label', { class: 'btn', for: 'subir-foto' }, 'Subir una foto'), input, h('input', { type: 'search', placeholder: 'Buscar: monstera, spacer, proyecto…', 'aria-label': 'Buscar en la biblioteca', oninput: e => fill(slug(e.target.value).replace(/-/g, ' ')) })), err, grid], 'ancho'); fill('');
 }
 
 // ---------- fields ----------
@@ -106,7 +106,7 @@ function picture(o, k, d, onDrop) {
   const box = h('div', { class: 'foto' }), id = 'c' + ++uid;
   const paint = () => {
     const r = o[k];
-    box.replaceChildren(r.src ? h('img', { src: small(r.src), alt: '' }) : h('div', { class: 'sin' }, 'Sin foto'), h('div', {},
+    box.replaceChildren(r.src ? h('img', { src: small(r.src), alt: '' }) : h('div', { class: 'sin' + (d.req ? ' falta' : '') }, d.req ? 'Falta la foto' : 'Sin foto'), h('div', {},
       h('div', { class: 'fila' }, btn(r.src ? 'Cambiar foto' : 'Elegir foto', () => picker(s => { o[k] = { src: s, alt: r.src === s ? r.alt : '' }; changed(); paint(); box.querySelector('input')?.focus(); }, r.src), 'claro'), !d.req && r.src && btn('Quitar', () => { o[k] = { src: '', alt: '' }; changed(); paint(); }, 'texto'), onDrop),
       r.src && h('label', { for: id }, 'Qué se ve en la foto'), r.src && h('input', { id, type: 'text', value: r.alt, oninput: e => { o[k].alt = e.target.value; changed(); } }), r.src && h('p', { class: 'ayuda' }, 'Lo leen Google y las personas que no ven la imagen.')));
   }; paint(); return box;
@@ -165,7 +165,7 @@ async function exportAll() {
 }
 async function importAll(file) {
   let j; try { j = JSON.parse(await file.text()); } catch { throw new Error('El archivo no es una copia válida.'); }
-  const next = j?.format === 'zeleney-copia' ? j.content : j, bad = validate(next); if (bad.length) throw new Error('No se ha importado nada. ' + bad.slice(0, 4).join(' · '));
+  const next = j?.format === 'zeleney-copia' ? j.content : j, bad = validate(next, true); if (bad.length) throw new Error('No se ha importado nada. ' + bad.slice(0, 4).join(' · '));
   const pics = [];
   for (const [s, u] of Object.entries(j.images || {})) {
     if (!SRC.test(s) || typeof u !== 'string' || !/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(u)) throw new Error('No se ha importado nada. La copia contiene una foto no válida.');
@@ -235,7 +235,7 @@ async function start() {
   try { const r = await fetch(`${ROOT}content.json?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) throw 0; live = await r.json(); if (validate(live).length) throw 0; }
   catch { panel.replaceChildren(h('div', { class: 'puerta' }, h('h1', {}, 'No se puede abrir el contenido'), h('p', {}, 'Comprueba la conexión y vuelve a intentarlo. Tu borrador no se ha tocado.'), btn('Reintentar', start))); return; }
   const d = read(K.draft);
-  if (d?.content && !validate(d.content).length && (d.dirty || d.base > live.version)) { C = d.content; base = d.base; dirty = !!d.dirty; } else { if (d && !d.dirty) drop(K.draft); C = clone(live); base = live.version; dirty = false; }
+  if (d?.content && !validate(d.content, true).length && (d.dirty || d.base > live.version)) { C = d.content; base = d.base; dirty = !!d.dirty; } else { if (d && !d.dirty) drop(K.draft); C = clone(live); base = live.version; dirty = false; }
   await loadFiles(); shell(); if (d?.dirty && d.content && C !== d.content) toast('El borrador guardado estaba dañado y no se ha abierto.');
 }
 function door() {

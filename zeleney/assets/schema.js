@@ -79,14 +79,16 @@ export function blank(f) {
 }
 
 // Error for a single value ('' when fine). The admin shows it next to the field.
-export function problem(d, v) {
+// `draft` lets through what an owner has simply not finished yet; publishing always checks everything.
+export function problem(d, v, draft) {
   if (['text', 'area', 'table', 'pick', 'color', 'id'].includes(d.k)) {
     if (typeof v !== 'string') return 'debe ser texto';
-    if (v.length > 6000) return 'es demasiado largo';
-    if (d.req && !v.trim()) return 'es obligatorio';
+    if (!draft && v.length > 6000) return 'es demasiado largo';
+    if (!draft && d.req && !v.trim()) return 'es obligatorio';
     if (d.k === 'id' && (!ID.test(v) || v === 'coleccion')) return 'identificador no válido';
     if (d.k === 'color' && !/^#[0-9a-f]{6}$/i.test(v)) return 'debe ser un color como #8a4b2b';
     if (d.k === 'pick' && !Object.hasOwn(d.of, v)) return 'opción desconocida';
+    if (draft) return '';
     if (d.k === 'table' && v.trim() && !v.trim().split('\n').every(r => /^[A-Za-z]{1,4}(\s+\d+([.,]\d+)?)+$/.test(r.trim()))) return 'cada fila necesita una letra y números separados por espacios';
     if (d.url && v && !/^https?:\/\/[^\s]+$/i.test(v)) return 'debe empezar por https://';
     if (d.mail && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'no parece un correo válido';
@@ -94,12 +96,12 @@ export function problem(d, v) {
   else if (d.k === 'img') {
     if (!plain(v) || typeof v.src !== 'string' || typeof v.alt !== 'string') return 'imagen no válida';
     if (v.src && !SRC.test(v.src)) return 'dirección de imagen no válida';
-    if (d.req && !v.src) return 'falta la foto';
+    if (!draft && d.req && !v.src) return 'falta la foto';
   }
   return '';
 }
 
-export function validate(c) {
+export function validate(c, draft = false) {
   const bad = [];
   if (!plain(c)) return ['El archivo no contiene un objeto de contenido.'];
   if (c.format !== 'zeleney-content') return ['El archivo no es un contenido de Zeleney.'];
@@ -115,7 +117,7 @@ export function validate(c) {
       if (d.f?.id && new Set(v.map(x => x?.id)).size !== v.length) bad.push(`${at}: hay identificadores repetidos`);
       return;
     }
-    const e = problem(d, v); if (e) bad.push(`${at}: ${e}`);
+    const e = problem(d, v, draft); if (e) bad.push(`${at}: ${e}`);
   };
   for (const [k, d] of Object.entries(SCHEMA)) walk(d, c[k], d.l);
   if (!plain(c.media)) bad.push('Falta la biblioteca de imágenes.');
