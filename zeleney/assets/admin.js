@@ -1,6 +1,7 @@
-import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=0f507c28';
-import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=0f507c28';
-import { publish, checkTarget, PublishError } from './publish.js?v=0f507c28';
+import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=4806858c';
+import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=4806858c';
+import { HIDDEN } from './render.js?v=4806858c';
+import { publish, checkTarget, PublishError } from './publish.js?v=4806858c';
 
 const ROOT = '../', panel = document.getElementById('panel');
 const KEYS = { door: 'zeleney.panel', target: 'zeleney.destino' };
@@ -101,7 +102,7 @@ function field(d, o, k) {
   else { const s = d.k === 'lines' ? v.join('\n') : v; input = h('textarea', { ...p, class: d.k === 'table' ? 'cifras' : '', rows: Math.min(12, Math.max(d.k === 'area' ? 3 : 2, s.split('\n').length + 1, Math.ceil(s.length / 70))), value: s }); }
   const box = h('div', { class: 'campo' }, h('label', { for: id }, d.l), input, help && h('p', { class: 'ayuda', id: 'h' + id }, help), cnt, err); test(v); return box;
 }
-const fields = (f, o) => Object.entries(f).map(([k, d]) => field(d, o, k));
+const fields = (f, o) => Object.entries(f).filter(([, d]) => !HIDDEN.includes(d.sec)).map(([k, d]) => field(d, o, k));
 function picture(o, k, d, onDrop) {
   const box = h('div', { class: 'foto' }), id = 'c' + ++uid;
   const paint = () => {
@@ -204,6 +205,7 @@ function publishing() {
 }
 
 // ---------- shell ----------
+for (const id of HIDDEN) { delete S[id]; if (id === 'maceteros') delete S.colecciones; }
 const previewUrl = () => { const p = S[section].path ?? ''; return `${ROOT}${p}?${section === 'colecciones' && C.colecciones[0] ? `c=${encodeURIComponent(C.colecciones[0].id)}&` : ''}borrador=1`; };
 function fit() { if (!previewEl) return; const f = previewEl.querySelector('iframe'), b = f?.parentElement; if (!b?.clientWidth) return; const w = device === 'movil' ? 390 : 1280, k = Math.min(1, b.clientWidth / w); f.style.width = w + 'px'; f.style.height = b.clientHeight / k + 'px'; f.style.transform = `scale(${k})`; }
 addEventListener('resize', fit);
@@ -220,7 +222,7 @@ function draw() {
 function go(id, focus = true) { if (!Object.hasOwn(S, id)) id = 'inicio'; section = id; history.replaceState(null, '', '#' + id); if (saveTimer) save(); draw(); scrollTo(0, 0); if (focus) document.querySelector('#editor h1').focus({ preventScroll: true }); }
 function shell() {
   const item = id => h('button', { type: 'button', 'data-s': id, onclick: () => go(id) }, S[id].label, id === 'solicitudes' && h('b', { class: 'cuenta' }));
-  const groups = [['Páginas', ['inicio', 'jardin', 'cuadro', 'maceteros', 'colecciones', 'proyectos', 'opiniones', 'contacto']], ['General', ['sitio', 'seo']], ['Gestión', ['solicitudes', 'publicacion']]];
+  const groups = [['Páginas', ['inicio', 'jardin', 'cuadro', 'maceteros', 'colecciones', 'proyectos', 'opiniones', 'contacto'].filter(id => Object.hasOwn(S, id))], ['General', ['sitio', 'seo']], ['Gestión', ['solicitudes', 'publicacion']]];
   statusEl = h('p', { class: 'estado', role: 'status' });
   const dev = (id, l) => h('button', { type: 'button', 'aria-pressed': String(device === id), onclick: e => { device = id; e.target.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); previewEl.dataset.d = id; fit(); } }, l);
   previewEl = h('aside', { class: 'vista', 'data-d': device, 'aria-label': 'Vista previa' }, h('div', { class: 'vista-cab' }, h('span', {}, 'Vista previa'), h('div', { role: 'group', 'aria-label': 'Tamaño' }, dev('movil', 'Móvil'), dev('escritorio', 'Ordenador'))), h('div', { class: 'vista-f' }, h('iframe', { title: 'Vista previa de la página' })));

@@ -3,6 +3,8 @@ const t = (l, o) => ({ k: 'text', l, ...o }), a = (l, o) => ({ k: 'area', l, ...
 const list = (l, o) => ({ k: 'lines', l, ...o }), b = (l, o) => ({ k: 'bool', l, ...o }), h = l => ({ k: 'head', l });
 const group = (l, f) => ({ k: 'group', l, f }), many = (l, f, o) => ({ k: 'many', l, f, ...o });
 const req = { req: 1 };
+// fields of a section that can be hidden (HIDDEN in render.js): the admin does not show them then
+const only = (sec, f) => Object.fromEntries(Object.entries(f).map(([k, d]) => [k, { ...d, sec }]));
 const seo = () => ({ titulo: t('Título en Google', { max: 70 }), descripcion: a('Descripción en Google', { max: 170 }) });
 const terms = { _t: h('Envío y garantía'), envioTitulo: t('Envío: título'), envioTexto: t('Envío: texto'), garantiaTitulo: t('Garantía: título'), garantiaTexto: t('Garantía: texto') };
 const dato = { prefijo: t('Antes del número'), valor: t('Número', req), texto: t('Qué significa', req) };
@@ -10,15 +12,15 @@ const dato = { prefijo: t('Antes del número'), valor: t('Número', req), texto:
 export const SCHEMA = {
   sitio: group('Textos generales', {
     cta: t('Botón principal', req), derechos: t('Texto de derechos'),
-    menu: group('Menú', { jardin: t('Jardín vertical', req), cuadro: t('Cuadro vegetal', req), maceteros: t('Maceteros', req), proyectos: t('Proyectos', req), opiniones: t('Opiniones', req), contacto: t('Contacto', req) }),
+    menu: group('Menú', { jardin: t('Jardín vertical', req), cuadro: t('Cuadro vegetal', { ...req, sec: 'cuadro' }), maceteros: t('Maceteros', { ...req, sec: 'maceteros' }), proyectos: t('Proyectos', req), opiniones: t('Opiniones', req), contacto: t('Contacto', req) }),
   }),
   inicio: group('Inicio', {
     _1: h('Portada'), titulo: t('Título', req), texto: a('Texto'), enlace: t('Enlace junto al botón'), ventajas: list('Ventajas'), muro: im('Foto del muro de módulos'),
     _2: h('Sistema Block by Block™'), sistemaTitulo: t('Título'), sistemaTexto: a('Texto'), sistemaBoton: t('Enlace'),
     _3: h('Proyectos'), proyectosTitulo: t('Título'), proyectosTexto: a('Texto'), proyectosBoton: t('Enlace'),
     _4: h('Empresa'), empresaTitulo: t('Título'), empresaTexto: a('Texto'), empresa: list('Puntos'), empresaImagen: im(),
-    _5: h('Cuadro vegetal'), cuadroTitulo: t('Título'), cuadroTexto: a('Texto'), cuadroImagen: im(),
-    _6: h('Maceteros'), maceterosTitulo: t('Título'), maceterosTexto: a('Texto'), maceterosImagen: im(),
+    ...only('cuadro', { _5: h('Cuadro vegetal'), cuadroTitulo: t('Título'), cuadroTexto: a('Texto'), cuadroImagen: im() }),
+    ...only('maceteros', { _6: h('Maceteros'), maceterosTitulo: t('Título'), maceterosTexto: a('Texto'), maceterosImagen: im() }),
     _7: h('Opiniones'), opinionesTitulo: t('Título'), opinionesBoton: t('Enlace'), opinionesPortada: { k: 'refs', l: 'Opiniones que se muestran en la portada', from: 'opiniones' },
   }),
   jardin: group('Jardín vertical', {
@@ -66,7 +68,7 @@ export const SCHEMA = {
     _1: h('Datos'), telefonos: list('Teléfonos'), email: t('Correo electrónico', { mail: 1 }), direccion: a('Dirección'), horario: t('Horario'), facebook: t('Facebook', { url: 1 }), instagram: t('Instagram', { url: 1 }), paginaTitulo: t('Título de la página', req), imagen: im(),
     _2: h('Formulario'), titulo: t('Título'), texto: a('Texto'), pregunta: t('Pregunta del mensaje'), boton: t('Botón'), gracias: t('Mensaje tras el envío'),
   }),
-  seo: group('Google (SEO)', Object.fromEntries([['inicio', 'Inicio'], ['jardin', 'Jardín vertical'], ['cuadro', 'Cuadro vegetal'], ['maceteros', 'Maceteros'], ['proyectos', 'Proyectos'], ['opiniones', 'Opiniones'], ['contacto', 'Contacto']].map(([k, l]) => [k, group(l, seo())]))),
+  seo: group('Google (SEO)', Object.fromEntries([['inicio', 'Inicio'], ['jardin', 'Jardín vertical'], ['cuadro', 'Cuadro vegetal'], ['maceteros', 'Maceteros'], ['proyectos', 'Proyectos'], ['opiniones', 'Opiniones'], ['contacto', 'Contacto']].map(([k, l]) => [k, { ...group(l, seo()), sec: k }]))),
 };
 
 export const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/, SRC = /^img\/[A-Za-z0-9][A-Za-z0-9_-]*\.(webp|jpg|png)$/;

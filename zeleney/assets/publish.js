@@ -1,5 +1,5 @@
 // Publishing: one commit through the GitHub git-data API. The key only ever travels to api.github.com.
-import { pages, renderDocument } from './render.js?v=0f507c28';
+import { pages, extraPages, renderDocument } from './render.js?v=4806858c';
 const API = 'https://api.github.com';
 export class PublishError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
 const b64 = async blob => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
@@ -12,7 +12,7 @@ export const checkTarget = t => {
 };
 
 // Every page of the site as finished HTML, so the published pages never lag behind the content.
-export const documents = c => [...pages(c), { id: 'coleccion', path: 'maceteros/coleccion/' }].map(p => [p.path + 'index.html', renderDocument(c, p.id, p.path)]);
+export const documents = c => [...pages(c), ...extraPages].map(p => [p.path + 'index.html', renderDocument(c, p.id, p.path)]);
 
 export async function publish({ key, target, content, base, uploads = {}, force = false, step = () => {} }) {
   const wrong = checkTarget(target); if (wrong) throw new PublishError(wrong, 'target');
