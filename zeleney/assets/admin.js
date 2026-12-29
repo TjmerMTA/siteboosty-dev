@@ -1,7 +1,7 @@
-import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=6b938e0c';
-import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=6b938e0c';
-import { HIDDEN } from './render.js?v=6b938e0c';
-import { publish, checkTarget, PublishError } from './publish.js?v=6b938e0c';
+import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=7609da08';
+import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=7609da08';
+import { HIDDEN } from './render.js?v=7609da08';
+import { publish, checkTarget, PublishError } from './publish.js?v=7609da08';
 
 const ROOT = '../', panel = document.getElementById('panel');
 const KEYS = { door: 'zeleney.panel', target: 'zeleney.destino' };

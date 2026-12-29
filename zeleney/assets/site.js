@@ -1,7 +1,7 @@
-import { K, read, write, uploads } from './store.js?v=6b938e0c';
+import { K, read, write, uploads } from './store.js?v=7609da08';
 const html = document.documentElement, root = html.dataset.root, app = document.getElementById('app');
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const R = () => import('./render.js?v=6b938e0c');
+const R = () => import('./render.js?v=7609da08');
 
 // ---------- interactions (delegated, so they survive a re-render) ----------
 document.addEventListener('click', async e => {
@@ -21,6 +21,12 @@ document.addEventListener('click', async e => {
     $$('tr', box).forEach(r => $$('td', r).forEach((d, j) => d.classList.toggle('sel', j === i)));
     $('.dibujo', box).innerHTML = drawing(box.dataset.dibujo, parseTable(box.dataset.tabla), i);
     return;
+  }
+  const film = t.closest('[data-mp4]');
+  if (film && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault(); const v = document.createElement('video');
+    v.src = film.dataset.mp4; v.controls = v.autoplay = v.playsInline = true; v.setAttribute('aria-label', 'Vídeo de Zeleney');
+    const d = document.createElement('div'); d.className = 'yt'; d.append(v); film.replaceWith(d); v.focus(); v.play().catch(() => {}); return;
   }
   const yt = t.closest('[data-yt]');
   if (yt && !e.metaKey && !e.ctrlKey) {
