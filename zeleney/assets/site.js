@@ -1,7 +1,7 @@
-import { K, read, write, uploads } from './store.js?v=9e233186';
+import { K, read, write, uploads } from './store.js?v=6b938e0c';
 const html = document.documentElement, root = html.dataset.root, app = document.getElementById('app');
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const R = () => import('./render.js?v=9e233186');
+const R = () => import('./render.js?v=6b938e0c');
 
 // ---------- interactions (delegated, so they survive a re-render) ----------
 document.addEventListener('click', async e => {

@@ -126,10 +126,10 @@ section+section{margin-top:var(--gap)}
 .obras-mas{padding-top:18px}
 
 /* company */
-.empresa{display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
-.empresa-foto{grid-area:1/1/2/9}
+.empresa{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.empresa-foto{grid-area:1/1/2/8}
 .empresa-foto img{width:100%;aspect-ratio:1.25;object-fit:cover}
-.empresa-texto{grid-area:1/8/2/13;background:var(--ground);padding:clamp(28px,4vw,64px) 0 0 clamp(28px,4vw,64px);z-index:1}
+.empresa-texto{grid-area:1/8/2/13;padding-left:clamp(28px,4vw,64px)}
 .empresa-texto .entrada{margin:22px 0 30px}
 .empresa-texto li{padding:18px 0;border-top:1px solid var(--line);font-weight:500;font-size:1.12rem;line-height:1.4}
 
