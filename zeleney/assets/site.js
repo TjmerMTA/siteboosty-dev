@@ -1,7 +1,7 @@
-import { K, read, write, uploads } from './store.js?v=d5ef99e4';
+import { K, read, write, uploads } from './store.js?v=18daadf4';
 const html = document.documentElement, root = html.dataset.root, app = document.getElementById('app');
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const R = () => import('./render.js?v=d5ef99e4');
+const R = () => import('./render.js?v=18daadf4');
 
 // ---------- interactions (delegated, so they survive a re-render) ----------
 document.addEventListener('click', async e => {
@@ -63,9 +63,9 @@ document.addEventListener('submit', async e => {
   if (bad.length) { bad[0].focus(); return; }
   const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, String(x).trim()]));
   if (v._honey) { out.textContent = out.dataset.gracias; f.reset(); return; } // a bot filled the hidden field
-  b.disabled = true; out.textContent = 'Enviando…';
+  b.disabled = true; out.textContent = 'Enviando… Puede tardar hasta un minuto.'; // the service was measured at 17–29 s
   try {
-    const r = await fetch(DESTINO, { method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(20000), headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    const r = await fetch(DESTINO, { method: 'POST', credentials: 'omit', keepalive: true, signal: AbortSignal.timeout(60000), headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ Nombre: v.nombre, email: v.correo, 'Teléfono': v.telefono, Mensaje: v.mensaje || '—', 'Página': f.dataset.origen || document.title, _subject: 'Nueva solicitud desde la web de Zeleney', _template: 'table' }) });
     if (!r.ok || String((await r.json()).success) !== 'true') throw new Error('rejected');
     const list = read(K.requests, []);
