@@ -1,7 +1,7 @@
-import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=4806858c';
-import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=4806858c';
-import { HIDDEN } from './render.js?v=4806858c';
-import { publish, checkTarget, PublishError } from './publish.js?v=4806858c';
+import { K, read, write, drop, putUpload, clearUploads, uploads } from './store.js?v=d5ef99e4';
+import { SCHEMA, blank, problem, validate, slug, SRC } from './schema.js?v=d5ef99e4';
+import { HIDDEN } from './render.js?v=d5ef99e4';
+import { publish, checkTarget, PublishError } from './publish.js?v=d5ef99e4';
 
 const ROOT = '../', panel = document.getElementById('panel');
 const KEYS = { door: 'zeleney.panel', target: 'zeleney.destino' };
@@ -153,7 +153,7 @@ const cell = v => { let s = String(v ?? '').replace(/\r\n?/g, '\n'); if (/^[\s]*
 function requests() {
   const l = list(), put = n => { if (!write(K.requests, n)) toast('No se ha podido guardar el cambio.'); count(); draw(); };
   const when = f => { const d = new Date(f); return isNaN(d) ? '' : d.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }); };
-  return [h('p', { class: 'aclara' }, 'Esta es una demostración: aquí aparecen solo las solicitudes enviadas desde este mismo navegador. Todavía no llegan por correo.'),
+  return [h('p', { class: 'aclara' }, 'Las solicitudes de los clientes llegan por correo a info@zeleney.es. Aquí aparecen solo las enviadas desde este mismo navegador.'),
     l.length ? h('div', { class: 'fila' }, btn('Descargar para Excel (CSV)', () => download(`solicitudes-${today()}.csv`, '\ufeff' + [['Fecha', 'Nombre', 'Correo', 'Teléfono', 'Mensaje', 'Página', 'Atendida'], ...l.map(x => [when(x.fecha), x.nombre, x.correo, x.telefono, x.mensaje, x.origen, x.atendida ? 'Sí' : 'No'])].map(r => r.map(cell).join(';')).join('\r\n'), 'text/csv;charset=utf-8'), 'claro')) : h('div', { class: 'vacio' }, h('p', {}, 'Aún no hay solicitudes.'), h('a', { class: 'btn claro', href: ROOT + 'contacto/#solicitud', target: '_blank', rel: 'noopener' }, 'Probar el formulario')),
     l.map(x => h('article', { class: 'solicitud' + (x.atendida ? ' hecha' : '') }, h('div', {}, h('strong', {}, String(x.nombre || '')), h('p', {}, h('a', { href: 'mailto:' + encodeURIComponent(x.correo || '') }, String(x.correo || '')), ' · ', h('a', { href: 'tel:' + String(x.telefono || '').replace(/[^\d+]/g, '') }, String(x.telefono || ''))), x.mensaje && h('p', { class: 'mensaje' }, String(x.mensaje)), h('small', {}, [when(x.fecha), x.origen].filter(Boolean).join(' · '))),
       h('div', { class: 'fila' }, btn(x.atendida ? 'Marcar como pendiente' : 'Marcar como atendida', () => put(list().map(y => y.id === x.id ? { ...y, atendida: !y.atendida } : y)), 'claro'), tool('del', `Eliminar la solicitud de ${x.nombre}`, () => { const before = list(); put(before.filter(y => y.id !== x.id)); toast('Solicitud eliminada.', () => put([x, ...list()].sort((p, q) => String(q.fecha).localeCompare(String(p.fecha))))); }))))];

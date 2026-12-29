@@ -1,7 +1,7 @@
-import { K, read, write, uploads } from './store.js?v=4806858c';
+import { K, read, write, uploads } from './store.js?v=d5ef99e4';
 const html = document.documentElement, root = html.dataset.root, app = document.getElementById('app');
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const R = () => import('./render.js?v=4806858c');
+const R = () => import('./render.js?v=d5ef99e4');
 
 // ---------- interactions (delegated, so they survive a re-render) ----------
 document.addEventListener('click', async e => {
@@ -54,14 +54,25 @@ const RULES = {
   telefono: v => (/^[+\d\s().-]+$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7) || 'Escribe un teléfono válido, con al menos 7 cifras.',
 };
 const check = f => { const r = RULES[f.name]; if (!r) return true; const ok = r(f.value), e = $('#e-' + f.name); f.setAttribute('aria-invalid', ok !== true); e.textContent = ok === true ? '' : ok; return ok === true; };
-document.addEventListener('submit', e => {
+// The address must be confirmed once with FormSubmit (letter "Activate Form"); until then it answers success "false".
+const DESTINO = 'https://formsubmit.co/ajax/info@zeleney.es';
+document.addEventListener('submit', async e => {
   const f = e.target.closest('[data-solicitud]'); if (!f) return; e.preventDefault();
-  const bad = $$('input', f).filter(x => !check(x)), out = $('.aviso', f); out.textContent = '';
+  const b = $('button[type=submit]', f), out = $('.aviso', f); if (b.disabled) return;
+  const bad = $$('input', f).filter(x => !check(x)); out.textContent = '';
   if (bad.length) { bad[0].focus(); return; }
-  const v = Object.fromEntries(new FormData(f)), list = read(K.requests, []);
-  const ok = write(K.requests, [{ id: crypto.randomUUID?.() || String(Date.now()), fecha: new Date().toISOString(), origen: f.dataset.origen, atendida: false, nombre: v.nombre.trim(), correo: v.correo.trim(), telefono: v.telefono.trim(), mensaje: (v.mensaje || '').trim() }, ...(Array.isArray(list) ? list : [])].slice(0, 500));
-  if (ok) { out.textContent = f.querySelector('.aviso').dataset.gracias; f.reset(); }
-  else out.textContent = 'No se ha podido guardar la solicitud en este navegador. Llámanos o escríbenos, por favor.';
+  const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, String(x).trim()]));
+  if (v._honey) { out.textContent = out.dataset.gracias; f.reset(); return; } // a bot filled the hidden field
+  b.disabled = true; out.textContent = 'Enviando…';
+  try {
+    const r = await fetch(DESTINO, { method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(20000), headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ Nombre: v.nombre, email: v.correo, 'Teléfono': v.telefono, Mensaje: v.mensaje || '—', 'Página': f.dataset.origen || document.title, _subject: 'Nueva solicitud desde la web de Zeleney', _template: 'table' }) });
+    if (!r.ok || String((await r.json()).success) !== 'true') throw new Error('rejected');
+    const list = read(K.requests, []);
+    write(K.requests, [{ id: crypto.randomUUID?.() || String(Date.now()), fecha: new Date().toISOString(), origen: f.dataset.origen, atendida: false, nombre: v.nombre, correo: v.correo, telefono: v.telefono, mensaje: v.mensaje }, ...(Array.isArray(list) ? list : [])].slice(0, 500));
+    out.textContent = out.dataset.gracias; f.reset();
+  } catch { out.textContent = 'No se ha podido enviar la solicitud. Tus datos siguen aquí: inténtalo de nuevo, llámanos o escríbenos por correo.'; }
+  b.disabled = false;
 });
 // On typing, not on leaving the field: an error vanishing under a click moved the button away and lost the click.
 document.addEventListener('input', e => { if (e.target.getAttribute?.('aria-invalid') === 'true') check(e.target); });
