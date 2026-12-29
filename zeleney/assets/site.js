@@ -1,7 +1,7 @@
-import { K, read, write, uploads } from './store.js?v=18daadf4';
+import { K, read, write, uploads } from './store.js?v=9e233186';
 const html = document.documentElement, root = html.dataset.root, app = document.getElementById('app');
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const R = () => import('./render.js?v=18daadf4');
+const R = () => import('./render.js?v=9e233186');
 
 // ---------- interactions (delegated, so they survive a re-render) ----------
 document.addEventListener('click', async e => {
@@ -55,7 +55,8 @@ const RULES = {
 };
 const check = f => { const r = RULES[f.name]; if (!r) return true; const ok = r(f.value), e = $('#e-' + f.name); f.setAttribute('aria-invalid', ok !== true); e.textContent = ok === true ? '' : ok; return ok === true; };
 // The address must be confirmed once with FormSubmit (letter "Activate Form"); until then it answers success "false".
-const DESTINO = 'https://formsubmit.co/ajax/info@zeleney.es';
+// FormSubmit alias of info@zeleney.es (activated 2026-12-29).
+const DESTINO = 'https://formsubmit.co/ajax/b5a52be5b9e6dfedda6ab74c1cfcb156';
 document.addEventListener('submit', async e => {
   const f = e.target.closest('[data-solicitud]'); if (!f) return; e.preventDefault();
   const b = $('button[type=submit]', f), out = $('.aviso', f); if (b.disabled) return;
