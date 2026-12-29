@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0930">
+<title>GMG — інжинірингова компанія. Енергетика та інфраструктура</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0930'/%3E%3Cpath d='M10 28 16 4l6 24M7 12h18M9 18h14M12 21l8 6M20 21l-8 6' fill='none' stroke='%23c8ff3e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><img src="../shared/img/wind-grid-night.webp" alt="" width="1290" height="860"><canvas id="gl"></canvas></div>
+
+<header class="top">
+  <a class="logo" href="#hero"><img src="../shared/img/logo-white.png" alt="GMG — General Management Group" width="602" height="428"></a>
+  <div class="langs"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
+  <a class="btn" href="#contacts" data-i18n="cta">Обговорити проєкт</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu" aria-label="Меню"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M4 4Q17 12 30 4"/><path d="M4 16Q17 24 30 16"/></svg></button>
+</header>
+<nav class="menu" id="menu">
+  <a href="#about" data-i18n="nav_about">Компанія</a>
+  <a href="#services" data-i18n="nav_services">Напрями</a>
+  <a href="#process" data-i18n="nav_process">Як працюємо</a>
+  <a href="#clients" data-i18n="nav_clients">Замовники</a>
+  <a href="#contacts" data-i18n="nav_contacts">Контакти</a>
+  <a class="btn" href="#contacts" data-i18n="cta">Обговорити проєкт</a>
+  <a class="t" href="tel:+380968788888">+380 96 878 88 88</a>
+</nav>
+<nav class="wire">
+  <svg aria-hidden="true"><path class="w-masts"/><path class="w-base"/><path class="w-live"/><circle class="w-dot" r="5"/></svg>
+  <a href="#about" data-i18n="nav_about">Компанія</a>
+  <a href="#services" data-i18n="nav_services">Напрями</a>
+  <a href="#process" data-i18n="nav_process">Як працюємо</a>
+  <a href="#clients" data-i18n="nav_clients">Замовники</a>
+  <a href="#contacts" data-i18n="nav_contacts">Контакти</a>
+</nav>
+
+<main>
+  <section class="hero L" id="hero" data-stop="hero">
+    <p class="kick" data-i18n="kicker">Інжинірингова компанія · Київ</p>
+    <h1><span data-i18n="hero_1">Енергетика та інфраструктура.</span> <span data-i18n="hero_2">Від задуму — до реалізації.</span></h1>
+    <div class="hero-b">
+      <p data-i18n="hero_lead">Комплексний супровід енергетичних і будівельних проєктів: від аналізу потреб і підготовки рішень до впровадження, модернізації та подальшого розвитку.</p>
+      <div class="btns"><a class="btn" href="#contacts" data-i18n="cta">Обговорити проєкт</a><a class="txt" href="#services" data-i18n="cta2">Напрями роботи</a></div>
+    </div>
+  </section>
+
+  <section class="about R" id="about" data-stop="about">
+    <div class="col" data-rv>
+      <h2 data-i18n="about_t">Енергетичні, будівельні й технічні компетенції в одній команді</h2>
+      <div class="txts"><p data-i18n="about_2">Команда має понад 20 років досвіду реалізації масштабних будівельних та енергетичних проєктів в Україні та за її межами.</p><p data-i18n="about_1">Компанію створили провідні фахівці з енергоменеджменту, енергоефективності, будівництва та управління проєктами.</p><p data-i18n="about_3">Ми розбудовуємо та стабілізуємо електропостачання промислових підприємств, торговельних об’єктів і населених пунктів, що опинилися в умовах критичної нестабільності мереж.</p></div>
+      <ul class="princ"><li data-i18n="p1">Технічна експертиза</li><li data-i18n="p2">Управління проєктами</li><li data-i18n="p3">Рішення під потреби замовника</li></ul>
+    </div>
+    <dl class="facts">
+      <div data-rv><dd data-i18n="f1_n">20+</dd><dt data-i18n="f1">років досвіду команди</dt></div>
+      <div data-rv><dd data-i18n="f2_n">110 кВ</dd><dt data-i18n="f2">напруга мереж та обладнання, з якими працюємо</dt></div>
+      <div data-rv><dd data-i18n="f3_n">I–IV</dd><dt data-i18n="f3">категорії захисту споруд</dt></div>
+      <div data-rv><dd data-i18n="f4_n">1</dd><dt data-i18n="f4">вікно для всього проєкту</dt></div>
+    </dl>
+  </section>
+
+  <div id="services">
+    <section class="intro L" data-stop="services">
+      <div class="col" data-rv><h2 data-i18n="services_t">Напрями роботи</h2><p class="lead" data-i18n="services_l">Шість напрямів, які закривають проєкт повністю — від енергоаудиту до введення в експлуатацію.</p>
+        <div class="jump"><a href="#s1"><span aria-hidden="true">01</span><span data-i18n="s1_t">Енергетика та енергоефективність</span><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7"/></svg></a><a href="#s2"><span aria-hidden="true">02</span><span data-i18n="s2_t">Реалізація та введення в експлуатацію</span><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7"/></svg></a><a href="#s3"><span aria-hidden="true">03</span><span data-i18n="s3_t">Будівництво та інфраструктура</span><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7"/></svg></a><a href="#s4"><span aria-hidden="true">04</span><span data-i18n="s4_t">Захисні споруди та спеціалізовані об’єкти</span><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7"/></svg></a><a href="#s5"><span aria-hidden="true">05</span><span data-i18n="s5_t">Управління проєктами</span><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7"/></svg></a><a href="#s6"><span aria-hidden="true">06</span><span data-i18n="s6_t">Технічний консалтинг і супровід</span><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 8h24M17 1l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+    <article class="svc L" id="s1" data-stop="s1">
+      <div class="col" data-rv>
+        <div class="no" aria-hidden="true">01<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q100 32 200 3Q300 32 400 3"/></svg></div>
+        <h3 data-i18n="s1_t">Енергетика та енергоефективність</h3>
+        <p class="lead" data-i18n="s1_l">Комплексні рішення для надійного енергозабезпечення підприємств.</p>
+        <ol><li data-i18n="s1_1">Енергоаудит та оцінка ефективності інженерних систем</li><li data-i18n="s1_2">Програми енергозбереження й модернізації</li><li data-i18n="s1_3">Проєктування та модернізація електромереж, підстанцій і розподільчих систем</li><li data-i18n="s1_4">Автономне та резервне електропостачання</li><li data-i18n="s1_5">Технічні рішення з урахуванням потреб, режимів роботи та бюджету</li></ol>
+        <p class="note" data-i18n="s1_n">Завдання — знайти баланс між надійністю, енергоефективністю та економічною доцільністю.</p>
+      </div>
+    </article>
+    <article class="svc R" id="s2" data-stop="s2">
+      <div class="col" data-rv>
+        <div class="no" aria-hidden="true">02<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q100 32 200 3Q300 32 400 3"/></svg></div>
+        <h3 data-i18n="s2_t">Реалізація та введення в експлуатацію</h3>
+        <p class="lead" data-i18n="s2_l">Від технічного рішення до працюючої системи.</p>
+        <ol><li data-i18n="s2_1">Монтаж і модернізація енергетичного обладнання</li><li data-i18n="s2_2">Роботи з мережами й обладнанням напругою до 110 кВ</li><li data-i18n="s2_3">Інтеграція резервного та альтернативного енергозабезпечення</li><li data-i18n="s2_4">Випробування, пусконалагодження та введення в експлуатацію</li><li data-i18n="s2_5">Координація спеціалізованих виконавців на всіх етапах</li></ol>
+        <p class="note" data-i18n="s2_n">Ми не лише розробляємо технічні рішення, а й безпосередньо виконуємо роботи з їх реалізації.</p>
+      </div>
+    </article>
+    <article class="svc L" id="s3" data-stop="s3">
+      <div class="col" data-rv>
+        <div class="no" aria-hidden="true">03<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q100 32 200 3Q300 32 400 3"/></svg></div>
+        <h3 data-i18n="s3_t">Будівництво та інфраструктура</h3>
+        <p class="lead" data-i18n="s3_l">Комплексна організація будівельних проєктів.</p>
+        <ol><li data-i18n="s3_1">Передпроєктна підготовка та технічне обстеження</li><li data-i18n="s3_2">Проєктування й підготовка технічної документації</li><li data-i18n="s3_3">Будівництво, реконструкція та модернізація промислових, комерційних та інфраструктурних об’єктів</li><li data-i18n="s3_4">Координація інженерних систем і підрядників</li><li data-i18n="s3_5">Технічний нагляд, контроль якості та підготовка об’єкта до введення в експлуатацію</li></ol>
+        <p class="note" data-i18n="s3_n">Наша сильна сторона — працювати в нестандартних умовах і знаходити рішення для складних технічних завдань.</p>
+      </div>
+    </article>
+    <article class="svc R" id="s4" data-stop="s4">
+      <div class="col" data-rv>
+        <div class="no" aria-hidden="true">04<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q100 32 200 3Q300 32 400 3"/></svg></div>
+        <h3 data-i18n="s4_t">Захисні споруди та спеціалізовані об’єкти</h3>
+        <p class="lead" data-i18n="s4_l">Будівельні рішення з урахуванням вимог безпеки.</p>
+        <ol><li data-i18n="s4_1">Проєктування та організація будівництва захисних споруд</li><li data-i18n="s4_2">Сховища та протирадіаційні укриття</li><li data-i18n="s4_3">Об’єкти категорій захисту I–IV та класів ПРУ П-1–П-6</li><li data-i18n="s4_4">Обстеження, ремонт, підсилення та адаптація наявних приміщень</li><li data-i18n="s4_5">Спортивні споруди й об’єкти зі складними технічними вимогами</li></ol>
+        <p class="note" data-i18n="s4_n">Від укриттів для приватних будинків і закладів освіти до бомбосховищ для промислових підприємств.</p>
+      </div>
+    </article>
+    <article class="svc L" id="s5" data-stop="s5">
+      <div class="col" data-rv>
+        <div class="no" aria-hidden="true">05<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q100 32 200 3Q300 32 400 3"/></svg></div>
+        <h3 data-i18n="s5_t">Управління проєктами</h3>
+        <p class="lead" data-i18n="s5_l">Єдина команда. Єдина координація. Єдина відповідальність.</p>
+        <ol><li data-i18n="s5_1">Цілі, обсяг робіт, бюджет і календарний план</li><li data-i18n="s5_2">Формування команди під завдання замовника</li><li data-i18n="s5_3">Координація проєктувальників, постачальників і підрядників</li><li data-i18n="s5_4">Контроль строків, витрат, якості та ризиків</li><li data-i18n="s5_5">Управління змінами та приймання результатів</li></ol>
+        <p class="note" data-i18n="s5_n">Замовник отримує не набір виконавців, а зрозумілу систему управління проєктом.</p>
+      </div>
+    </article>
+    <article class="svc R" id="s6" data-stop="s6">
+      <div class="col" data-rv>
+        <div class="no" aria-hidden="true">06<svg viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q100 32 200 3Q300 32 400 3"/></svg></div>
+        <h3 data-i18n="s6_t">Технічний консалтинг і супровід</h3>
+        <p class="lead" data-i18n="s6_l">Підготовка та супровід погодження електротехнічного обладнання.</p>
+        <ol><li data-i18n="s6_1">Аналіз вимог замовника та технічних документів</li><li data-i18n="s6_2">Опрацювання технічної документації виробника</li><li data-i18n="s6_3">Підготовка матеріалів за єдиними технічними вимогами</li><li data-i18n="s6_4">Супровід взаємодії з технічними підрозділами</li><li data-i18n="s6_5">Супровід процедур включення обладнання до переліків допущеної продукції ДТЕК</li></ol>
+        <p class="note" data-i18n="s6_n">Результат — належно підготовлений комплект матеріалів та організована процедура розгляду.</p>
+      </div>
+    </article>
+  </div>
+
+  <section class="process" id="process" data-stop="process">
+    <div class="col" data-rv><h2 data-i18n="process_t">Принцип «єдиного вікна»</h2><p class="lead" data-i18n="process_l">Замовник працює з GMG, а GMG координує всіх потрібних фахівців і виконавців.</p></div>
+    <ol class="steps">
+      <li><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 96 14 12 26 96M4 78 22 60M24 78 6 60M0 26H28M3 42H25"/><path vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/><path class="run" pathLength="300" vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/></svg><div class="in-b"><i aria-hidden="true">01</i><h3 data-i18n="w1_t">Аналіз</h3><p data-i18n="w1">З’ясовуємо потребу, обстежуємо об’єкт, оцінюємо вихідні умови.</p></div></li>
+      <li><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 96 14 12 26 96M4 78 22 60M24 78 6 60M0 26H28M3 42H25"/><path vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/><path class="run" pathLength="300" vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/></svg><div class="in-b"><i aria-hidden="true">02</i><h3 data-i18n="w2_t">Рішення</h3><p data-i18n="w2">Готуємо технічне та економічне обґрунтування, документацію й план.</p></div></li>
+      <li><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 96 14 12 26 96M4 78 22 60M24 78 6 60M0 26H28M3 42H25"/><path vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/><path class="run" pathLength="300" vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/></svg><div class="in-b"><i aria-hidden="true">03</i><h3 data-i18n="w3_t">Команда</h3><p data-i18n="w3">Залучаємо профільних партнерів під конкретне завдання.</p></div></li>
+      <li><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 96 14 12 26 96M4 78 22 60M24 78 6 60M0 26H28M3 42H25"/><path vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/><path class="run" pathLength="300" vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/></svg><div class="in-b"><i aria-hidden="true">04</i><h3 data-i18n="w4_t">Реалізація</h3><p data-i18n="w4">Координуємо роботи, контролюємо строки, витрати та якість.</p></div></li>
+      <li><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 96 14 12 26 96M4 78 22 60M24 78 6 60M0 26H28M3 42H25"/><path vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/><path class="run" pathLength="300" vector-effect="non-scaling-stroke" d="M14 26Q164 74 314 26"/></svg><div class="in-b"><i aria-hidden="true">05</i><h3 data-i18n="w5_t">Запуск</h3><p data-i18n="w5">Проводимо випробування, налагодження та введення в експлуатацію.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="clients" id="clients" data-stop="clients">
+    <h2 data-rv data-i18n="clients_t">Серед наших замовників</h2>
+    <ul class="logos" data-rv>
+      <li><img src="../shared/img/clients/metro.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c1">METRO Cash &amp; Carry</span></li>
+      <li><img src="../shared/img/clients/dtek.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c2">ДТЕК</span></li>
+      <li><img src="../shared/img/clients/mon.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c3">Міністерство освіти і науки України</span></li>
+      <li><img src="../shared/img/clients/shalimov.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c4">Центр хірургії та трансплантології ім. О. О. Шалімова</span></li>
+      <li><img src="../shared/img/clients/antonov.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c5">Антонов</span></li>
+      <li><img src="../shared/img/clients/silpo.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c6">Сільпо</span></li>
+      <li><img src="../shared/img/clients/respublika.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c7">Respublika Park</span></li>
+      <li><img src="../shared/img/clients/basf.webp" alt="" width="360" height="180" loading="lazy"><span data-i18n="c8">BASF</span></li>
+    </ul>
+  </section>
+
+  <section class="contacts" id="contacts" data-stop="contacts">
+    <div class="con-l" data-rv>
+      <h2 data-i18n="contacts_t">Розкажіть про ваш об’єкт</h2>
+      <p class="lead" data-i18n="contacts_l">Опишіть завдання — підкажемо, з чого почати.</p>
+      <div class="tels"><a href="tel:+380968788888">+380 96 878 88 88</a><a href="tel:+380960477477">+380 96 047 74 77</a></div>
+      <dl class="con"><dt data-i18n="email_l">Пошта</dt><dd><a href="mailto:mail.gmg.25@gmail.com">mail.gmg.25@gmail.com</a></dd><dt data-i18n="address_l">Адреса</dt><dd data-i18n="address">м. Київ, вул. Предславинська, 43/2</dd></dl>
+    </div>
+    <form class="form" data-demo-form>
+      <label><span data-i18n="form_name">Ваше ім’я</span><input name="name" autocomplete="name" required></label>
+      <label><span data-i18n="form_phone">Телефон або email</span><input name="contact" autocomplete="tel" required></label>
+      <label><span data-i18n="form_msg">Коротко про проєкт</span><textarea name="message" rows="3"></textarea></label>
+      <button class="btn" type="submit" data-i18n="form_send">Надіслати запит</button>
+      <p data-form-note role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="logo"><img src="../shared/img/logo-white.png" alt="General Management Group" width="602" height="428" loading="lazy"></div>
+  <div><span class="lab" data-i18n="social_l">Соцмережі</span><div class="soc"><a href="#" data-soon>Instagram</a><a href="#" data-soon>Facebook</a><a href="#" data-soon>LinkedIn</a><a href="#" data-soon>Telegram</a></div></div>
+  <div class="leg"><span data-i18n="legal">ТОВ «Дженерал Менеджмент Груп»</span><span data-i18n="rights">Усі права захищено</span></div>
+</footer>
+
+<script src="../shared/content.js"></script>
+<script src="../shared/app.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
