@@ -25,7 +25,8 @@
   $$('.emblem path').forEach(function (p, i) {
     p.style.setProperty('--k', i);
     if (calm) return;
-    var r = p.cloneNode(); p.classList.add('draw'); r.classList.add('run'); p.parentNode.appendChild(r);
+    var r = p.cloneNode(); p.classList.add('draw'); r.classList.add('run');
+    ['g2', 'g1', ''].forEach(function (g) { var c = r.cloneNode(); if (g) c.classList.add(g); p.parentNode.appendChild(c); });
   });
   $$('.plates .pl1').forEach(function (p) {
     var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', 'halo');
@@ -152,21 +153,23 @@
   var inter = $('.inter'), ph2 = $('.in-ph'), ph2i = $('.in-ph img'), ring = $('.ring'), lines = $$('.ln');
   var proc = $('.process'), steps = $$('.steps li'), hand = $('.hand'), num = $('.dialbox b'), arc = $('.arc'), dps = $$('.dp'), top = $('.top'), cont = $('.contacts');
   var wide = matchMedia('(min-width:1100px) and (min-height:680px)');
-  var hz = false, travel = 0, vw = 0, R0 = 0, R1 = 0, ph = 0, ps = 0, pi = 0, step = -1, lastY = 0, rosettes = $$('.rosette');
+  var hz = false, travel = 0, vw = 0, R0 = 0, R1 = 0, SH = 0, VH = 0, last = 0, ph = 0, ps = 0, pi = 0, step = -1, lastY = 0, rosettes = $$('.rosette');
   if (!calm) { hero.classList.add('pinned'); proc.classList.add('live'); }
 
   function measure() {
     hz = wide.matches && !calm; serv.classList.toggle('hz', hz); vw = pin.clientWidth;
     if (hz) { travel = track.scrollWidth - vw; serv.style.height = travel + innerHeight + 'px'; }
     else { serv.style.height = ''; track.style.transform = ''; }
-    var phone = innerWidth <= 820, R = phone ? Math.min(innerHeight * .27, innerWidth * .54) : Math.min(innerHeight * .47, innerWidth * .33);
-    R0 = R * .738; R1 = Math.hypot(innerWidth, innerHeight) * .82;
+    /* heights that stay put when a phone hides its address bar */
+    VH = $('.svh').offsetHeight; SH = calm ? innerHeight : stage.offsetHeight;
+    var phone = innerWidth <= 820, R = phone ? Math.min(VH * .27, innerWidth * .54) : Math.min(VH * .47, innerWidth * .33);
+    R0 = R * .738; R1 = Math.hypot(innerWidth, SH) * .82;
     if (!calm && (cv.clientWidth !== W || Math.abs(cv.clientHeight - H) > 120)) size();
   }
-  function words(el, v) { var w = $$('.w>i', el); w.forEach(function (i, n) { i.style.setProperty('--o', (.16 + .84 * clamp(v * (w.length + 3) - n, 0, 3) / 3).toFixed(3)); }); }
+  function words(el, v) { var w = $$('.w>i', el); w.forEach(function (i, n) { var o = (.16 + .84 * clamp(v * (w.length + 3) - n, 0, 3) / 3).toFixed(2); if (i._o !== o) { i._o = o; i.style.setProperty('--o', o); } }); }
 
   function frame(t) {
-    var y = scrollY, h = innerHeight, k = .085;
+    var y = scrollY, h = innerHeight, dt = Math.min(t - last, 100), k = 1 - Math.exp(-dt / 110); last = t; /* same speed at any frame rate */
     top.classList.toggle('solid', y > h * .5);
     var pinned = hz && y > serv.offsetTop - 10 && y < serv.offsetTop + serv.offsetHeight - h || y > inter.offsetTop - 10 && y < inter.offsetTop + inter.offsetHeight - h;
     if (Math.abs(y - lastY) > 6) { top.classList.toggle('away', !menu.classList.contains('open') && y > h * .4 && y > lastY || pinned); lastY = y; }
@@ -174,17 +177,18 @@
     px += (mx - px) * .06; py += (my - py) * .06;
     if (glow.isConnected) { gx += (tx - gx) * .12; gy += (ty - gy) * .12; glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)'; }
 
-    var th = clamp(y / (hero.offsetHeight - h), 0, 1); ph += (th - ph) * k; if (Math.abs(th - ph) < .0004) ph = th;
-    emblem.classList.toggle('off', y >= hero.offsetHeight);
+    var th = clamp(y / (hero.offsetHeight - SH), 0, 1); ph += (th - ph) * k; if (Math.abs(th - ph) < .0004) ph = th;
     if (y < hero.offsetHeight) {
-      ambient(t);
-      var e = ease(clamp(ph / .6, 0, 1)), es = 1 + e * 1.9;
+      var e = ease(clamp(ph / .5, 0, 1)), es = 1 + e * 1.9, vis = 1 - clamp((ph - .12) / .3, 0, 1);
+      /* lines and sparks belong to the first screen: gone before the second one's text appears */
+      emblem.classList.toggle('off', !vis); cv.classList.toggle('off', !vis); if (vis) { ambient(t); cv.style.opacity = vis; }
       if (ph > 0) stage.style.setProperty('--r', R0 + (R1 - R0) * e + 'px'); else stage.style.removeProperty('--r');
+      iris.style.clipPath = e >= 1 ? 'none' : '';
       irisImg.style.transform = 'translate(' + px * -26 + 'px,' + py * -20 + 'px) scale(' + (1.16 - .1 * e + Math.sin(t * .00025) * .018) + ')';
-      iris.style.setProperty('--d', clamp((ph - .3) / .25, 0, 1));
-      emblem.style.setProperty('--es', es); emblem.style.transform = 'translate(' + px * 30 + 'px,' + py * 24 + 'px) scale(' + es + ') rotate(' + e * 22 + 'deg)'; emblem.style.opacity = 1 - e * .7;
+      iris.style.setProperty('--d', clamp((ph - .26) / .22, 0, 1));
+      if (vis) emblem.style.setProperty('--es', es); emblem.style.transform = 'translate(' + px * 30 + 'px,' + py * 24 + 'px) scale(' + es + ') rotate(' + e * 22 + 'deg)'; emblem.style.opacity = vis;
       front.style.opacity = 1 - clamp(ph / .26, 0, 1); front.style.transform = 'translateY(' + -ph * 170 + 'px)'; front.style.visibility = ph > .28 ? 'hidden' : '';
-      back.style.opacity = clamp((ph - .4) / .1, 0, 1); words(scrub[0], clamp((ph - .44) / .38, 0, 1));
+      back.style.opacity = clamp((ph - .4) / .08, 0, 1); words(scrub[0], clamp((ph - .42) / .28, 0, 1));
     }
     var bt = scrub[1].getBoundingClientRect(); if (bt.top < h && bt.bottom > -h) words(scrub[1], clamp((h * .88 - bt.top) / (h * .5), 0, 1));
 
@@ -198,10 +202,10 @@
       });
     }
 
-    var qi = clamp((y - inter.offsetTop + h * .35) / (inter.offsetHeight - h * .65), 0, 1); pi += (qi - pi) * .1; if (Math.abs(qi - pi) < .0003) pi = qi;
+    var qi = clamp((y - inter.offsetTop + SH * .35) / (inter.offsetHeight - SH * .65), 0, 1); pi += (qi - pi) * k; if (Math.abs(qi - pi) < .0003) pi = qi;
     if (y > inter.offsetTop - h * 1.2 && y < inter.offsetTop + inter.offsetHeight + h) {
       var o = ease(clamp(pi / .42, 0, 1)), c = ease(clamp((pi - .74) / .24, 0, 1)), small = innerWidth > 820 ? innerWidth * .126 : innerWidth * .2;
-      ph2.style.setProperty('--ir', (R1 * o) * (1 - c) + (innerWidth > 820 ? small * c : 0) + 'px'); ph2.style.setProperty('--ix', 50 - (innerWidth > 820 ? (booklet ? 26 : 33.5) : 0) * c + '%');
+      ph2.style.setProperty('--ir', (R1 * o) * (1 - c) + (innerWidth > 820 ? small * c : 0) + 'px'); ph2.style.clipPath = o >= 1 && c <= 0 ? 'none' : ''; ph2.style.setProperty('--ix', 50 - (innerWidth > 820 ? (booklet ? 26 : 33.5) : 0) * c + '%');
       ph2i.style.transform = 'scale(' + (1.3 - pi * .28) + ')';
       ring.style.transform = 'rotate(' + (pi * 120 - 60) + 'deg) scale(' + (.55 + pi * 1.1) + ')'; ring.style.opacity = clamp(pi * 5, 0, .8) * (1 - c);
       lines.forEach(function (l, i) { l.style.transform = 'translateX(calc(-50% + ' + (i % 2 ? -1 : 1) * (.52 - pi) * innerWidth * (innerWidth > 820 ? 1.15 : 1.5) + 'px))'; l.style.opacity = clamp((pi - .12) / .16, 0, 1) * (1 - clamp((pi - .72) / .14, 0, 1)); });

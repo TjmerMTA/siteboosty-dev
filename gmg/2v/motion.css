@@ -33,9 +33,10 @@
 .iris::before{background:rgba(var(--b),var(--veil))}
 .emblem path{stroke:var(--gold2);stroke-width:calc(.62px/var(--es,1))}
 .emblem .draw{stroke-dasharray:1.001;animation:draw 3.6s calc(.35s + var(--k)*.32s) cubic-bezier(.5,0,.15,1) both}
-.emblem .run{stroke:#fff;stroke-width:calc(1.7px/var(--es,1));stroke-linecap:round;stroke-dasharray:.045 .955;opacity:0;animation:run 6.5s linear infinite,runin 1.2s 4.2s forwards;animation-delay:calc(var(--k)*-1.4s),4.2s;filter:drop-shadow(0 0 3px var(--ac2)) drop-shadow(0 0 7px var(--ac2))}
+.emblem .run{stroke:#fff;stroke-width:calc(1.7px/var(--es,1));stroke-linecap:round;stroke-dasharray:.045 .955;opacity:0;animation:run 6.5s linear infinite,runin 1.2s 4.2s forwards;animation-delay:calc(var(--k)*-1.4s),4.2s}
+.emblem .run.g1{stroke:var(--ac2);stroke-width:calc(4.5px/var(--es,1));--to:.28}.emblem .run.g2{stroke:var(--ac2);stroke-width:calc(9px/var(--es,1));--to:.12}
 .t-booklet .emblem .run{stroke:var(--ac)}
-@keyframes run{to{stroke-dashoffset:-1}}@keyframes runin{to{opacity:1}}
+@keyframes run{to{stroke-dashoffset:-1}}@keyframes runin{to{opacity:var(--to,1)}}
 .js .kicker,.js .hero-foot>p,.js .acts{animation:rise 1.5s 1.5s var(--slow) backwards}.js .hero-foot>p{animation-delay:1.7s}.js .acts{animation-delay:1.9s}
 .js .top{animation:drop 1.4s 1s var(--slow) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
@@ -83,7 +84,9 @@
 .inter{position:relative;height:320svh}
 .inter-s{position:sticky;top:0;height:100svh;overflow:hidden}
 .in-ph{position:absolute;inset:0;clip-path:circle(var(--ir,0px) at var(--ix,50%) 50%)}
-.in-ph img{width:100%;height:100%;object-fit:cover;filter:var(--fh)}
+.in-ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.iris img{filter:none;will-change:transform}.back,.front,.fx{will-change:opacity}
+.svh{position:absolute;top:0;height:100svh;width:0;visibility:hidden}
 .in-ph::after{content:"";position:absolute;inset:0;background:rgba(var(--b),calc(var(--veil) - .14))}
 .ring{position:absolute;left:50%;top:50%;width:min(92vw,92svh);aspect-ratio:1;translate:-50% -50%;overflow:visible}
 .ring path{stroke:var(--gold2);stroke-width:.5}
@@ -162,8 +165,10 @@
  .t-wine .iris img{object-position:60% 50%}
  .steps li::before{grid-row:1/3}
  .live .steps li.on h3{transform:none}
- .inter{height:260svh}
+ .inter{height:260svh}.inter-s,.pinned .stage{height:100vh;height:100lvh}.iris{height:100%}
  .rosette path{stroke-width:.34}
 }
 @media (prefers-reduced-motion:reduce){.js .plate,.js .plate::before,.js .panel .plate{clip-path:none!important;transform:none!important}.js .panel .plate{opacity:1!important}.js .roman,.js .lead,.js .note,.js .contacts dl>div,.js .form>*,.js .copy li{opacity:1!important;transform:none!important;color:inherit!important}.js .rosette path,.js .foot-g path{stroke-dashoffset:0!important}.emblem .run{display:none}.js .copy li::before,.js .creed li::after{transform:none!important}}
-.emblem.off{display:none}
+.emblem.off,.fx.off{display:none}
+/* the veil must stay under the text even when the clip is removed at full opening */
+.iris,.in-ph{isolation:isolate}
